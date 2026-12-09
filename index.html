@@ -3,307 +3,421 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talha Ruscuk – Portfolio</title>
-<meta name="description" content="Portfolio of Talha Ruscuk: a merge-2 mobile game in Unity, a published fleet app on iOS and Android, and real-time 3D digital twins.">
+<title>Talha Ruscuk – Game product portfolio</title>
+<meta name="description" content="Talha Ruscuk: mobile game product owner. Three puzzle games live on the App Store, a 100-level free-to-play economy in closed testing, decisions made with written kill criteria and simulation.">
+<meta name="color-scheme" content="light">
 <style>
   :root {
-    --bg: #f6efe2;
-    --surface: #fffaf0;
-    --ink: #33261c;
-    --muted: #6f5d4d;
-    --line: #e0d3bd;
-    --accent: #b9532f;
-    --accent-ink: #ffffff;
-    --chip: #efe3cc;
-    --bar: #d98a4b;
-    --phone: #2e221a;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1612;
-      --surface: #261e18;
-      --ink: #f3e9d8;
-      --muted: #b9a892;
-      --line: #3d3027;
-      --accent: #e58a5c;
-      --accent-ink: #1c1612;
-      --chip: #33281f;
-      --bar: #c97a40;
-      --phone: #0f0c0a;
-    }
+    --bg: #faf8f4; --surface: #ffffff; --ink: #1c1a22; --muted: #5d5866; --line: #e6e2da;
+    --accent: #b23a24; --blue: #3a6fb5; --chip: #f1ede5; --phone: #1c1a22; --hi: #fff1c7;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink);
     font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
+    -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
   a { color: var(--accent); }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 12px; top: 12px; background: var(--surface); padding: 8px 12px; z-index: 10; }
 
-  nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; }
-  nav .name { font-weight: 700; letter-spacing: .02em; text-decoration: none; color: var(--ink); }
-  nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
-  nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(250,248,244,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 54px; }
+  nav .name { font-weight: 700; text-decoration: none; color: var(--ink); white-space: nowrap; }
+  nav ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; white-space: nowrap; }
   nav ul a:hover { color: var(--accent); }
 
-  header.hero { padding: 72px 0 56px; }
-  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 12px; }
-  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 6vw, 56px); line-height: 1.1; margin: 0 0 20px; font-weight: 700; text-wrap: balance; }
-  .lede { font-size: 20px; color: var(--muted); max-width: 720px; margin: 0 0 28px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 16px; border: 1.5px solid var(--accent); }
-  .btn.primary { background: var(--accent); color: var(--accent-ink); }
-  .btn.ghost { color: var(--accent); }
+  header.hero { padding: 64px 0 40px; }
+  .eyebrow { color: var(--accent); font-weight: 650; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 10px; }
+  h1 { font-size: clamp(32px, 5.2vw, 52px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 20px; font-weight: 750; text-wrap: balance; max-width: 920px; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 780px; margin: 0 0 14px; }
+  .lede strong { color: var(--ink); }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; border: 1.5px solid var(--ink); color: var(--ink); }
+  .btn.primary { background: var(--ink); color: #fff; }
 
-  section { padding: 56px 0; border-top: 1px solid var(--line); }
-  h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(26px, 4vw, 36px); line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
-  h3 { font-size: 18px; margin: 36px 0 10px; }
-  .meta { color: var(--muted); margin: 0 0 20px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 24px; list-style: none; }
-  .chips li { background: var(--chip); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
-  p { margin: 0 0 14px; max-width: 760px; }
-  ul.plain { max-width: 760px; padding-left: 20px; margin: 0 0 14px; }
-  ul.plain li { margin-bottom: 6px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 34px 0 0; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; }
+  .stat b { display: block; font-size: 34px; line-height: 1.05; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 14px; color: var(--muted); line-height: 1.4; display: block; margin-top: 6px; }
+  .honest { margin: 18px 0 0; padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 12px 12px 0; font-size: 15px; color: var(--muted); max-width: 860px; }
+  .honest strong { color: var(--ink); }
 
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0; }
-  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-  .stat b { display: block; font-family: Georgia, serif; font-size: 30px; line-height: 1.1; color: var(--accent); }
-  .stat span { font-size: 14px; color: var(--muted); }
+  section { padding: 60px 0; border-top: 1px solid var(--line); scroll-margin-top: 54px; }
+  h2 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 10px; text-wrap: balance; }
+  h3 { font-size: 20px; line-height: 1.3; margin: 44px 0 10px; letter-spacing: -.005em; }
+  h4 { font-size: 16px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; max-width: 780px; }
+  .meta { color: var(--muted); margin: 0 0 22px; max-width: 820px; }
+  .note { font-size: 14px; color: var(--muted); max-width: 820px; }
+  ul.plain { max-width: 800px; padding-left: 20px; margin: 0 0 14px; }
+  ul.plain li { margin-bottom: 7px; }
+  mark { background: var(--hi); color: inherit; padding: 0 .15em; border-radius: 3px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .tag.sim { color: var(--blue); }
 
-  .play { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 32px; align-items: center; margin: 28px 0 8px; }
-  .play h3 { margin-top: 0; }
-  .video video { display: block; width: 100%; height: auto; border-radius: 26px; border: 7px solid var(--phone); background: var(--phone); }
-  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 28px 0 10px; }
+  .games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+  .game { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; }
+  .game .head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .game .head img { width: 52px; height: 52px; border-radius: 12px; }
+  .game .head h4 { margin: 0; font-size: 18px; }
+  .game .head span { font-size: 13px; color: var(--muted); }
+  .game .shot { border-radius: 14px; overflow: hidden; margin: 4px 0 14px; aspect-ratio: 480/520; background: var(--chip); }
+  .game .shot img { width: 100%; object-fit: cover; object-position: 50% 0; }
+  .game p { font-size: 15px; margin: 0 0 10px; }
+  .game .k { font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+  .game .store { margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 15px; }
+
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 26px 0 8px; }
+  .phones img { width: 100%; border-radius: 20px; border: 5px solid var(--phone); background: var(--phone); aspect-ratio: 420/909; object-fit: cover; }
   figure { margin: 0; }
-  .phones img { display: block; width: 100%; height: auto; border-radius: 22px; border: 6px solid var(--phone); background: var(--phone); }
-  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; text-align: center; }
-  .note { font-size: 14px; color: var(--muted); }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+  figcaption b { color: var(--ink); font-weight: 600; }
 
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-  .card h4 { margin: 0 0 8px; font-size: 16px; }
   .card p { font-size: 15px; margin: 0 0 8px; color: var(--muted); }
   .card p:last-child { margin-bottom: 0; }
-  .card .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .card ul { font-size: 15px; color: var(--muted); padding-left: 18px; margin: 4px 0 0; }
+  .card li { margin-bottom: 4px; }
 
-  .tablewrap { overflow-x: auto; margin: 16px 0 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15px; font-variant-numeric: tabular-nums; }
-  th, td { padding: 10px 14px; text-align: right; border-bottom: 1px solid var(--line); }
-  th:first-child, td:first-child { text-align: left; }
-  thead th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .tablewrap { overflow-x: auto; margin: 14px 0 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 650; }
   tbody tr:last-child td { border-bottom: 0; }
+  table.nw td, table.nw th { white-space: nowrap; }
 
-  .bars { max-width: 620px; margin: 18px 0; }
-  .bar-row { display: grid; grid-template-columns: 70px 1fr 44px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 15px; }
-  .track { position: relative; height: 18px; background: var(--chip); border-radius: 9px; }
-  .fill { height: 100%; background: var(--bar); border-radius: 9px; }
-  .target { position: absolute; top: -4px; bottom: -4px; border: 1.5px dashed var(--ink); border-radius: 4px; opacity: .55; }
-  .bar-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .chartbox { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 10px; margin: 16px 0 8px; }
+  .chartscroll { overflow-x: auto; }
+  .chart { display: block; width: 100%; height: auto; min-width: 640px; }
+  .chart .ax { font-size: 12px; fill: #6b6672; }
+  .chart .lab { font-size: 13px; fill: #1c1a22; font-weight: 600; }
+  .chart .hit:hover path, .chart .hit:hover rect { opacity: .75; }
+  .chart .hit:hover rect[fill="transparent"] { fill: rgba(28,26,34,.05); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .legend i.line { height: 3px; border-radius: 2px; width: 16px; vertical-align: 3px; }
 
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .loop { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 22px 0 8px; }
+  .loop div { flex: 1 1 150px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 14px; color: var(--muted); line-height: 1.4; }
+  .loop div b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+  .loop span { align-self: center; color: var(--accent); font-weight: 700; }
+  @media (max-width: 900px) { .loop span { display: none; } .loop div { flex-basis: 100%; } }
+  .flow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 20px 0; counter-reset: s; }
+  .flow div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 12px 10px; font-size: 14px; color: var(--muted); line-height: 1.4; position: relative; }
+  .flow div b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+  .flow div.gate { border-color: var(--accent); }
+  .flow div.gate b::after { content: "gate"; display: block; color: var(--accent); font-weight: 650; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 
-  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; }
-  footer p { color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 50px 0 64px; scroll-margin-top: 54px; }
+  footer p { font-size: 19px; }
 
-  @media (max-width: 860px) {
-    .phones { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 900px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
-    .cards, .two { grid-template-columns: 1fr; }
-    .play { grid-template-columns: 1fr; gap: 16px; }
-    .play .video { max-width: 300px; margin: 0 auto; }
-    nav ul { gap: 14px; }
+    .games, .three { grid-template-columns: 1fr; }
+    .game .shot { aspect-ratio: 480/400; }
+    .two { grid-template-columns: 1fr; }
+    .phones { grid-template-columns: repeat(2, 1fr); }
+    .flow { grid-template-columns: 1fr 1fr; }
     nav ul li.hide-s { display: none; }
-    header.hero { padding: 48px 0 40px; }
-    section { padding: 44px 0; }
+    nav ul { gap: 14px; }
+    header.hero { padding: 40px 0 32px; }
+    section { padding: 46px 0; }
+  }
+  @media (max-width: 420px) {
+    body { font-size: 16px; }
+    .lede { font-size: 17px; }
+    .stat b { font-size: 28px; }
+    nav ul a { font-size: 14px; }
   }
 </style>
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <nav>
   <div class="wrap">
     <a class="name" href="#top">Talha Ruscuk</a>
     <ul>
-      <li><a href="#game">Game</a></li>
-      <li><a href="#beefleet">BeeFleet</a></li>
-      <li class="hide-s"><a href="#twins">Digital twins</a></li>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#case">Case study</a></li>
+      <li class="hide-s"><a href="#decide">How I decide</a></li>
+      <li class="hide-s"><a href="#growth">Growth</a></li>
+      <li class="hide-s"><a href="#earlier">Earlier</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
+<main id="main">
 <header class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow">Portfolio</p>
-    <h1>I build games, mobile apps and real-time 3D products.</h1>
-    <p class="lede">I'm Talha, a co-founder and technical lead based in Istanbul. I'm making a merge-2 mobile game in Unity, I shipped a fleet app to the App Store and Google Play, and I led a team building city-scale digital twins in Unreal Engine 5 and Unity.</p>
+    <p class="eyebrow">Game product · monetization · growth</p>
+    <h1>I build mobile games as products: the economy, the ads, the purchases and the numbers behind them.</h1>
+    <p class="lede">I'm Talha, based in Istanbul. Since November 2026 I have run <strong>BeeGame</strong>, the game studio of BeeMap, where I'm co-founder and technical lead. The studio shipped <strong>three puzzle games to the App Store</strong> within eight days of starting the first one, and its newest game, <strong>an unannounced jam puzzle</strong>, is in closed testing with a full free-to-play economy.</p>
+    <p class="lede">I'm looking for a <strong>product manager or product specialist</strong> role in mobile games, with growth as the next step.</p>
     <div class="cta">
-      <a class="btn primary" href="#game">See the game</a>
-      <a class="btn ghost" href="mailto:truscuk@gmail.com">Email me</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/ruscuk">LinkedIn</a>
+      <a class="btn primary" href="#case">Read the case study</a>
+      <a class="btn" href="mailto:truscuk@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/ruscuk">LinkedIn</a>
     </div>
+
+    <div class="stats">
+      <div class="stat"><b>3</b><span>puzzle games live on the App Store, shipped 21–25 Nov 2026</span></div>
+      <div class="stat"><b>12</b><span>prototypes started in three weeks; 3 shelved after a hands-on review</span></div>
+      <div class="stat"><b>100</b><span>levels in the Jam game, each measured with bot players against a planned curve</span></div>
+      <div class="stat"><b>2,000</b><span>simulated non-paying players behind every economy setting</span></div>
+    </div>
+    <p class="honest"><strong>What I don't have yet:</strong> live revenue, paid user acquisition or retention data. The live games run their own analytics, but this page reports no measured D1, CPI or ARPDAU. Numbers marked <em>simulated</em> or <em>estimated</em> are exactly that.</p>
   </div>
 </header>
 
-<section id="game">
+<section id="games">
   <div class="wrap">
-    <p class="eyebrow">Mobile game · in development</p>
-    <h2>Cunda Bakery Tales</h2>
-    <p class="meta">Merge-2 + story casual game for iOS · GamAI Studio (independent) · Oct 2026 – present</p>
-    <ul class="chips">
-      <li>Unity 6</li><li>C#</li><li>URP 2D</li><li>UniTask</li><li>Node.js / TypeScript</li><li>PostgreSQL</li><li>Python</li><li>GitHub Actions</li>
-    </ul>
+    <p class="eyebrow">Shipped</p>
+    <h2>Three games live on the App Store</h2>
+    <p class="meta">Free iPhone puzzle games, English and Turkish, published under BeeGame. My role on each: product owner. I chose the idea from a scored shortlist, set the scope and the pass criteria, played every build on my phone and made the ship call. The production work (code, levels, art, tests) was done by AI agents that I brief and review; more on that <a href="#decide">below</a>.</p>
 
-    <p>You inherit your grandmother's run-down bakery on Cunda island in Ayvalık. You merge ingredients on the board, serve orders to the neighbourhood, restore the shop room by room and furnish it your own way, while the story of the family unfolds chapter by chapter.</p>
-    <p>I am the studio's only human: product owner and decision maker. The rest of the team is a set of AI agents that I direct for code, design, narrative and tooling. Every decision, the roadmap and the quality bar are mine.</p>
-
-    <div class="stats">
-      <div class="stat"><b>5 weeks</b><span>from empty repo to a playable iPhone and iPad build</span></div>
-      <div class="stat"><b>350+</b><span>automated EditMode and PlayMode tests</span></div>
-      <div class="stat"><b>12</b><span>documented design decisions</span></div>
-      <div class="stat"><b>1,000</b><span>simulated players behind each economy change</span></div>
+    <div class="games">
+      <article class="game">
+        <div class="head"><img src="img/icon-needle-trail.jpg" alt="" width="52" height="52"><div><h4>Needle Trail</h4><span>Live since 25 Nov 2026</span></div></div>
+        <div class="shot"><img src="img/needle-trail.jpg" alt="Needle Trail store screenshot: fill every square with one thread" width="480" height="1043" loading="lazy"></div>
+        <p>Draw one unbroken thread through every square, stopping at the numbers in order.</p>
+        <p><span class="k">Monetization</span>The first game with our revenue layer: version 1.1 (approved 30 Nov 2026) added rewarded and interstitial ads (AdMob, non-personalized) and 7 in-app products.</p>
+        <p><span class="k">What I learned</span>A game you can't lose has no continue to sell, so the economy is built on hints: free on levels 1–6, then from stock, a rewarded video or 40 yarn. Ad pacing lives in a data file: the 1.1.1 update (submitted 1 Dec) moves the first interstitial from level 6 to level 11 without a code change.</p>
+        <a class="store" href="https://apps.apple.com/app/needle-trail/id6837926677">App Store →</a>
+      </article>
+      <article class="game">
+        <div class="head"><img src="img/icon-chain-hop.jpg" alt="" width="52" height="52"><div><h4>Chain Hop</h4><span>Live since 22 Nov 2026</span></div></div>
+        <div class="shot"><img src="img/chain-hop.jpg" alt="Chain Hop store screenshot: frogs hopping between logs" width="480" height="1043" loading="lazy"></div>
+        <p>Tap or swipe a log and its front frog hops to the next one; chain the hops until each log holds one colour.</p>
+        <p><span class="k">Monetization</span>Free, no ads, no purchases: shipped to measure the core loop alone. Approved on first submission.</p>
+        <p><span class="k">What I learned</span>Playing it, I wanted to choose which way the frog jumps. Before building that, several rule variants were simulated with a solver and bot players to compare depth and dead ends; the direction-choice rule won, and the levels were regenerated for it.</p>
+        <a class="store" href="https://apps.apple.com/app/chain-hop/id6837821624">App Store →</a>
+      </article>
+      <article class="game">
+        <div class="head"><img src="img/icon-arrow-munch.jpg" alt="" width="52" height="52"><div><h4>Arrow Munch</h4><span>Live since 21 Nov 2026</span></div></div>
+        <div class="shot"><img src="img/arrow-munch.jpg" alt="Arrow Munch store screenshot: tap arrows to free them" width="480" height="1043" loading="lazy"></div>
+        <p>Tap arrows to slide them off the board into a five-slot dock; three of a colour pop, a full dock loses.</p>
+        <p><span class="k">Monetization</span>Free, no ads, no purchases. Live three days after the project started.</p>
+        <p><span class="k">What I learned</span>The first review came back with an information request; a screen recording and clear review notes got it approved the next day. After launch I froze development on Arrow Munch and Chain Hop and put the revenue layer into the next games instead of retrofitting old ones.</p>
+        <a class="store" href="https://apps.apple.com/app/arrow-munch/id6836780043">App Store →</a>
+      </article>
     </div>
-
-    <div class="play">
-      <figure class="video">
-        <video controls playsinline preload="metadata" poster="img/gameplay-poster.jpg" width="720" height="1558">
-          <source src="img/gameplay.mp4" type="video/mp4">
-        </video>
-      </figure>
-      <div>
-        <h3>Ninety seconds of play</h3>
-        <p>The opening of chapter one, with sound: the story introduces the bakery, then the core loop takes over. Ingredients come out of the oven, get merged up and served to customers, and each finished task moves the story forward. The coins and stars earned go into restoring the shop front, and the clip ends in decoration mode.</p>
-        <p class="note">Recorded from the game running in the Unity editor at phone resolution, driven by a script that plays through the real interface. Development build; interface in Turkish.</p>
-      </div>
-    </div>
-
-    <div class="phones">
-      <figure><img src="img/board.jpg" alt="Merge board with locked cells, energy, coins and navigation to story, restoration and shop" loading="lazy" width="600" height="1298"><figcaption>Merge board and HUD</figcaption></figure>
-      <figure><img src="img/room.jpg" alt="Isometric bakery room with three customers ordering at their tables" loading="lazy" width="600" height="1298"><figcaption>Customers ordering in the bakery</figcaption></figure>
-      <figure><img src="img/decor.jpg" alt="Decoration edit mode with rotate, mirror and store actions and a furniture shop drawer" loading="lazy" width="600" height="1298"><figcaption>Decoration mode and shop</figcaption></figure>
-      <figure><img src="img/restoration.jpg" alt="Restoration screen listing tasks for the shop front with three decor choices" loading="lazy" width="600" height="1298"><figcaption>Restoration tasks</figcaption></figure>
-    </div>
-    <p class="note">Screens are from development builds. The interface is in Turkish for now; English localization is on the roadmap.</p>
-
-    <h3>What is playable today</h3>
-    <ul class="plain">
-      <li><strong>Core loop:</strong> merge board, generators, energy, orders and coins.</li>
-      <li><strong>Story:</strong> a dialogue system and the complete first chapter; chapters two to four are written.</li>
-      <li><strong>Restoration:</strong> tasks paid in coins and stars, each with a choice of decor.</li>
-      <li><strong>Decoration meta-game:</strong> a 2.5D isometric room on a 10×8 grid with an edit mode, a furniture shop and a style score that raises customer tips.</li>
-      <li><strong>Devices:</strong> builds run on iPhone and iPad in portrait and landscape.</li>
-    </ul>
-
-    <h3>How it is built</h3>
-    <ul class="plain">
-      <li><strong>Client:</strong> Unity 6 with URP 2D and C#. Game data (item chains, orders, economy) lives in JSON and CSV and is imported into ScriptableObjects, so balance changes never touch code.</li>
-      <li><strong>Tests:</strong> every system has EditMode or PlayMode tests; continuous integration and iOS batch builds run on GitHub Actions.</li>
-      <li><strong>Backend:</strong> Node.js, TypeScript, Fastify, Prisma, PostgreSQL and Redis in Docker, for save sync, remote config and event ingest (next on the roadmap).</li>
-      <li><strong>Tools:</strong> Python tools for economy simulation, the art pipeline and narrative content.</li>
-    </ul>
-
-    <h3>How decisions get made</h3>
-    <p>No design, art or story decision is taken on a hunch. Each one starts with three to five mocked options on a single review page, I pick one, and the choice is written down with its reasoning.</p>
-    <div class="cards">
-      <div class="card">
-        <span class="tag">Layout</span>
-        <h4>Board and HUD</h4>
-        <p>Three interactive mocks with working merges, energy and order delivery.</p>
-        <p>Chose the classic layout: it gives the 7×9 board the most room and is what players of the genre already know.</p>
-      </div>
-      <div class="card">
-        <span class="tag">Economy</span>
-        <h4>A place to spend coins</h4>
-        <p>The simulation showed mid-level players piling up about 2,400 coins a day with only restoration to spend them on.</p>
-        <p>That finding became the decoration system: furniture costs coins, and a better-styled room earns up to 25% more in tips.</p>
-      </div>
-      <div class="card">
-        <span class="tag">Playtest</span>
-        <h4>Energy that never ran out</h4>
-        <p>In the first iPad playtest energy lasted the whole session. The cause was the level-up bonus, not the refill rate.</p>
-        <p>Alternative rules were run through the simulator with the same seed; the decision is under review.</p>
-      </div>
-    </div>
-
-    <h3>Balancing with a simulated player base</h3>
-    <p>Before any real player data exists, I balance the economy with a Python simulator: 1,000 players in three personas, played for seven days. The design target is that a mid-level player hits the energy wall three to four times a day, enough to create a reason to return without blocking play.</p>
-
-    <div class="bars" role="img" aria-label="Energy walls per day by persona: casual 0.44, mid 3.28, whale 5.62. Target range for mid is 3 to 4.">
-      <div class="bar-row"><span>Casual</span><div class="track"><div class="fill" style="width:7.3%"></div></div><span>0.44</span></div>
-      <div class="bar-row"><span>Mid</span><div class="track"><div class="fill" style="width:54.7%"></div><div class="target" style="left:50%;width:16.7%"></div></div><span>3.28</span></div>
-      <div class="bar-row"><span>Whale</span><div class="track"><div class="fill" style="width:93.7%"></div></div><span>5.62</span></div>
-    </div>
-    <p class="note">Energy walls per player per day. The dashed box is the target range for the mid persona (3.0–4.0); the measured value is 3.28.</p>
-
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Per player, per day</th><th>Casual</th><th>Mid</th><th>Whale</th></tr></thead>
-        <tbody>
-          <tr><td>Share of players</td><td>59.5%</td><td>29.8%</td><td>10.7%</td></tr>
-          <tr><td>Sessions</td><td>2.5</td><td>4.0</td><td>6.0</td></tr>
-          <tr><td>Minutes played</td><td>17.3</td><td>32.0</td><td>53.4</td></tr>
-          <tr><td>Merges</td><td>148</td><td>401</td><td>719</td></tr>
-          <tr><td>Orders completed</td><td>18.5</td><td>48.8</td><td>84.7</td></tr>
-          <tr><td>Rewarded videos watched</td><td>0.25</td><td>3.54</td><td>2.78</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">Simulated results, not live data. They are used to compare design options before launch.</p>
-
-    <h3>Where it is going</h3>
-    <p>The plan is 24 weeks from prototype to a soft launch in Turkey and Canada, then a global iOS release. Soft-launch targets are day-1 retention above 35% and day-7 above 12%. The quality bar is 60 fps on iPhone 12 and newer, a cold start under four seconds and a crash-free rate above 99.5%. An analytics event taxonomy is defined up front, so every new feature ships with its events.</p>
   </div>
 </section>
 
-<section id="beefleet">
+<section id="case">
   <div class="wrap">
-    <p class="eyebrow">Published mobile app</p>
-    <h2>BeeFleet</h2>
-    <p class="meta">AI-powered route optimization and fleet management · BeeMAP (co-founder &amp; technical lead) · Nov 2024 – present</p>
-    <ul class="chips">
-      <li>React Native (Expo)</li><li>TypeScript</li><li>Python</li><li>Valhalla</li><li>PostgreSQL / PostGIS</li><li>iOS + Android</li>
+    <p class="eyebrow">Case study · in closed testing</p>
+    <h2>An unannounced jam puzzle, designed as a free-to-play product</h2>
+    <p class="meta">A colour-matching jam puzzle: tap a piece whose path is open to send it to a goal of its colour; pieces with no matching goal wait in a five-slot holding row, and a full row loses the level. 100 levels in 5 regions, iPhone and Android, English and Turkish. Status (9 Dec 2026): <strong>closed testing</strong> with a small group (iOS and Android test builds); not in the store, so its name and screens are not shown here. Ads and purchases run on test services in this build.</p>
+
+    <div class="loop" role="img" aria-label="Core loop: board, holding row, goals fill and clear, coins and stars, boosters and home-decoration meta">
+      <div><b>Board</b>6×6, tap a piece with an open path</div><span>→</span>
+      <div><b>Holding row</b>5 slots; the only pressure (no timer, no move limit)</div><span>→</span>
+      <div><b>Goal fills</b>3 of a colour clear, the next goal arrives</div><span>→</span>
+      <div><b>Win</b>+1 star, +30 coins, optional ×2 video</div><span>→</span>
+      <div><b>Spend</b>coins on continues and boosters; stars on a home-decoration meta</div>
+    </div>
+    <p class="note">Schematic of the core loop. Rules and numbers come from the game's economy and level files; the playable prototype and the Unity build read the same file.</p>
+
+    <h3>1 · An economy with one currency for sale</h3>
+    <p>Three currencies, each with one job. <strong>Coins</strong> are earned by playing and spent to get through hard moments; they are the only thing sold. <strong>Stars</strong> come only from winning (one per level, no three-star grind) and only pay for the home-decoration meta, which is completed exactly at each region's last level. <strong>Lives</strong> (5, one back every 30 minutes) pace the session. All values live in one data file that both the prototype and the game read.</p>
+    <div class="two">
+      <div class="card"><span class="tag">Coins in</span>
+        <ul><li>Level won: 30 · hard: 45 · very hard: 60</li><li>Rewarded ×2 on the win card (from level 4, 10/day)</li><li>End of tutorial: 250 · region decoration complete: 300</li><li>7-day calendar and a weekly limited-time event</li><li>Coin packs: 1,000–32,000</li></ul></div>
+      <div class="card"><span class="tag">Coins out</span>
+        <ul><li>Continue (+1 holding slot): 500, second one 900</li><li>Boosters: undo 200 · shuffle 300 · pick-out 400</li><li>Refill lives to 5: 600</li><li>Scale: 1,000 coins ≈ the smallest pack ($0.99)</li></ul></div>
+    </div>
+
+    <h3>2 · A planned difficulty curve, measured level by level</h3>
+    <p>Every region of 20 levels follows the same arc: an easy start, a slow climb, two or three hard peaks and a very hard last level; a hard level is always followed by a breather, never two walls in a row. Difficulty is not guessed. Each level is played 1,000 times by a <em>greedy</em> bot (a stand-in for a careless player) and 400 times by a <em>careful</em> bot that looks one move ahead. The greedy win rate is the difficulty; the careful bot still wins at least 78% of every hard level, so hard levels reward planning rather than luck. A solver confirms all 100 levels are solvable.</p>
+    <div class="chartbox">
+      <div class="legend"><span><i style="background:#3a6fb5"></i>Normal</span><span><i style="background:#1fa58a"></i>Breather</span><span><i style="background:#d98a1f"></i>Hard</span><span><i style="background:#b23a24"></i>Very hard (region end)</span></div>
+      <div class="chartscroll"><svg class="chart" viewBox="0 0 960 300" role="img" aria-labelledby="cd-t"><title id="cd-t">Win rate of a greedy bot player per level, levels 1 to 100, coloured by planned level type</title><line x1="44" x2="950" y1="266.0" y2="266.0" stroke="#e6e2da" stroke-width="1"/><text x="36" y="270.0" text-anchor="end" class="ax">0%</text><line x1="44" x2="950" y1="203.0" y2="203.0" stroke="#e6e2da" stroke-width="1"/><text x="36" y="207.0" text-anchor="end" class="ax">25%</text><line x1="44" x2="950" y1="140.0" y2="140.0" stroke="#e6e2da" stroke-width="1"/><text x="36" y="144.0" text-anchor="end" class="ax">50%</text><line x1="44" x2="950" y1="77.0" y2="77.0" stroke="#e6e2da" stroke-width="1"/><text x="36" y="81.0" text-anchor="end" class="ax">75%</text><line x1="44" x2="950" y1="14.0" y2="14.0" stroke="#e6e2da" stroke-width="1"/><text x="36" y="18.0" text-anchor="end" class="ax">100%</text><line x1="225.2" x2="225.2" y1="14" y2="266" stroke="#6b6672" stroke-width="1" stroke-opacity=".35"/><line x1="406.4" x2="406.4" y1="14" y2="266" stroke="#6b6672" stroke-width="1" stroke-opacity=".35"/><line x1="587.6" x2="587.6" y1="14" y2="266" stroke="#6b6672" stroke-width="1" stroke-opacity=".35"/><line x1="768.8" x2="768.8" y1="14" y2="266" stroke="#6b6672" stroke-width="1" stroke-opacity=".35"/><g class="hit"><title>Level 1 · Normal · greedy bot wins 100% · careful bot 100%</title><rect x="44.0" y="14" width="9.1" height="252" fill="transparent"/><path d="M45.0,266 V16.0 Q45.0,14.0 47.0,14.0 H50.1 Q52.1,14.0 52.1,16.0 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 2 · Normal · greedy bot wins 100% · careful bot 100%</title><rect x="53.1" y="14" width="9.1" height="252" fill="transparent"/><path d="M54.1,266 V16.0 Q54.1,14.0 56.1,14.0 H59.1 Q61.1,14.0 61.1,16.0 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 3 · Normal · greedy bot wins 100% · careful bot 100%</title><rect x="62.1" y="14" width="9.1" height="252" fill="transparent"/><path d="M63.1,266 V16.0 Q63.1,14.0 65.1,14.0 H68.2 Q70.2,14.0 70.2,16.0 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 4 · Normal · greedy bot wins 100% · careful bot 100%</title><rect x="71.2" y="14" width="9.1" height="252" fill="transparent"/><path d="M72.2,266 V16.0 Q72.2,14.0 74.2,14.0 H77.2 Q79.2,14.0 79.2,16.0 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 5 · Normal · greedy bot wins 100% · careful bot 100%</title><rect x="80.2" y="14" width="9.1" height="252" fill="transparent"/><path d="M81.2,266 V16.0 Q81.2,14.0 83.2,14.0 H86.3 Q88.3,14.0 88.3,16.0 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 6 · Normal · greedy bot wins 100% · careful bot 100%</title><rect x="89.3" y="14" width="9.1" height="252" fill="transparent"/><path d="M90.3,266 V16.5 Q90.3,14.5 92.3,14.5 H95.4 Q97.4,14.5 97.4,16.5 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 7 · Normal · greedy bot wins 89% · careful bot 100%</title><rect x="98.4" y="14" width="9.1" height="252" fill="transparent"/><path d="M99.4,266 V43.5 Q99.4,41.5 101.4,41.5 H104.4 Q106.4,41.5 106.4,43.5 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 8 · Breather · greedy bot wins 100% · careful bot 100%</title><rect x="107.4" y="14" width="9.1" height="252" fill="transparent"/><path d="M108.4,266 V16.0 Q108.4,14.0 110.4,14.0 H113.5 Q115.5,14.0 115.5,16.0 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 9 · Normal · greedy bot wins 82% · careful bot 100%</title><rect x="116.5" y="14" width="9.1" height="252" fill="transparent"/><path d="M117.5,266 V60.1 Q117.5,58.1 119.5,58.1 H122.5 Q124.5,58.1 124.5,60.1 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 10 · Normal · greedy bot wins 82% · careful bot 100%</title><rect x="125.5" y="14" width="9.1" height="252" fill="transparent"/><path d="M126.5,266 V61.4 Q126.5,59.4 128.5,59.4 H131.6 Q133.6,59.4 133.6,61.4 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 11 · Normal · greedy bot wins 78% · careful bot 100%</title><rect x="134.6" y="14" width="9.1" height="252" fill="transparent"/><path d="M135.6,266 V70.7 Q135.6,68.7 137.6,68.7 H140.7 Q142.7,68.7 142.7,70.7 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 12 · Breather · greedy bot wins 90% · careful bot 100%</title><rect x="143.7" y="14" width="9.1" height="252" fill="transparent"/><path d="M144.7,266 V42.5 Q144.7,40.5 146.7,40.5 H149.7 Q151.7,40.5 151.7,42.5 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 13 · Hard · greedy bot wins 54% · careful bot 100%</title><rect x="152.7" y="14" width="9.1" height="252" fill="transparent"/><path d="M153.7,266 V131.4 Q153.7,129.4 155.7,129.4 H158.8 Q160.8,129.4 160.8,131.4 V266Z" fill="#d98a1f"/></g><g class="hit"><title>Level 14 · Normal · greedy bot wins 53% · careful bot 100%</title><rect x="161.8" y="14" width="9.1" height="252" fill="transparent"/><path d="M162.8,266 V133.9 Q162.8,131.9 164.8,131.9 H167.8 Q169.8,131.9 169.8,133.9 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 15 · Normal · greedy bot wins 56% · careful bot 100%</title><rect x="170.8" y="14" width="9.1" height="252" fill="transparent"/><path d="M171.8,266 V126.6 Q171.8,124.6 173.8,124.6 H176.9 Q178.9,124.6 178.9,126.6 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 16 · Breather · greedy bot wins 80% · careful bot 100%</title><rect x="179.9" y="14" width="9.1" height="252" fill="transparent"/><path d="M180.9,266 V66.7 Q180.9,64.7 182.9,64.7 H186.0 Q188.0,64.7 188.0,66.7 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 17 · Normal · greedy bot wins 54% · careful bot 100%</title><rect x="189.0" y="14" width="9.1" height="252" fill="transparent"/><path d="M190.0,266 V131.4 Q190.0,129.4 192.0,129.4 H195.0 Q197.0,129.4 197.0,131.4 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 18 · Hard · greedy bot wins 38% · careful bot 94%</title><rect x="198.0" y="14" width="9.1" height="252" fill="transparent"/><path d="M199.0,266 V171.2 Q199.0,169.2 201.0,169.2 H204.1 Q206.1,169.2 206.1,171.2 V266Z" fill="#d98a1f"/></g><g class="hit"><title>Level 19 · Normal · greedy bot wins 42% · careful bot 100%</title><rect x="207.1" y="14" width="9.1" height="252" fill="transparent"/><path d="M208.1,266 V163.4 Q208.1,161.4 210.1,161.4 H213.1 Q215.1,161.4 215.1,163.4 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 20 · Very hard (region end) · greedy bot wins 33% · careful bot 100%</title><rect x="216.1" y="14" width="9.1" height="252" fill="transparent"/><path d="M217.1,266 V184.3 Q217.1,182.3 219.1,182.3 H222.2 Q224.2,182.3 224.2,184.3 V266Z" fill="#b23a24"/></g><g class="hit"><title>Level 21 · Breather · greedy bot wins 72% · careful bot 100%</title><rect x="225.2" y="14" width="9.1" height="252" fill="transparent"/><path d="M226.2,266 V86.3 Q226.2,84.3 228.2,84.3 H231.3 Q233.3,84.3 233.3,86.3 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 22 · Normal · greedy bot wins 46% · careful bot 100%</title><rect x="234.3" y="14" width="9.1" height="252" fill="transparent"/><path d="M235.3,266 V152.6 Q235.3,150.6 237.3,150.6 H240.3 Q242.3,150.6 242.3,152.6 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 23 · Normal · greedy bot wins 42% · careful bot 100%</title><rect x="243.3" y="14" width="9.1" height="252" fill="transparent"/><path d="M244.3,266 V162.9 Q244.3,160.9 246.3,160.9 H249.4 Q251.4,160.9 251.4,162.9 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 24 · Hard · greedy bot wins 35% · careful bot 100%</title><rect x="252.4" y="14" width="9.1" height="252" fill="transparent"/><path d="M253.4,266 V180.3 Q253.4,178.3 255.4,178.3 H258.4 Q260.4,178.3 260.4,180.3 V266Z" fill="#d98a1f"/></g><g class="hit"><title>Level 25 · Breather · greedy bot wins 59% · careful bot 100%</title><rect x="261.4" y="14" width="9.1" height="252" fill="transparent"/><path d="M262.4,266 V119.3 Q262.4,117.3 264.4,117.3 H267.5 Q269.5,117.3 269.5,119.3 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 26 · Normal · greedy bot wins 32% · careful bot 90%</title><rect x="270.5" y="14" width="9.1" height="252" fill="transparent"/><path d="M271.5,266 V188.4 Q271.5,186.4 273.5,186.4 H276.6 Q278.6,186.4 278.6,188.4 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 27 · Normal · greedy bot wins 38% · careful bot 89%</title><rect x="279.6" y="14" width="9.1" height="252" fill="transparent"/><path d="M280.6,266 V173.5 Q280.6,171.5 282.6,171.5 H285.6 Q287.6,171.5 287.6,173.5 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 28 · Hard · greedy bot wins 29% · careful bot 90%</title><rect x="288.6" y="14" width="9.1" height="252" fill="transparent"/><path d="M289.6,266 V195.2 Q289.6,193.2 291.6,193.2 H294.7 Q296.7,193.2 296.7,195.2 V266Z" fill="#d98a1f"/></g><g class="hit"><title>Level 29 · Normal · greedy bot wins 35% · careful bot 100%</title><rect x="297.7" y="14" width="9.1" height="252" fill="transparent"/><path d="M298.7,266 V180.1 Q298.7,178.1 300.7,178.1 H303.7 Q305.7,178.1 305.7,180.1 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 30 · Very hard (region end) · greedy bot wins 26% · careful bot 82%</title><rect x="306.7" y="14" width="9.1" height="252" fill="transparent"/><path d="M307.7,266 V203.5 Q307.7,201.5 309.7,201.5 H312.8 Q314.8,201.5 314.8,203.5 V266Z" fill="#b23a24"/></g><g class="hit"><title>Level 31 · Breather · greedy bot wins 84% · careful bot 100%</title><rect x="315.8" y="14" width="9.1" height="252" fill="transparent"/><path d="M316.8,266 V57.1 Q316.8,55.1 318.8,55.1 H321.9 Q323.9,55.1 323.9,57.1 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 32 · Normal · greedy bot wins 100% · careful bot 100%</title><rect x="324.9" y="14" width="9.1" height="252" fill="transparent"/><path d="M325.9,266 V16.0 Q325.9,14.0 327.9,14.0 H330.9 Q332.9,14.0 332.9,16.0 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 33 · Normal · greedy bot wins 71% · careful bot 100%</title><rect x="333.9" y="14" width="9.1" height="252" fill="transparent"/><path d="M334.9,266 V88.6 Q334.9,86.6 336.9,86.6 H340.0 Q342.0,86.6 342.0,88.6 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 34 · Normal · greedy bot wins 60% · careful bot 100%</title><rect x="343.0" y="14" width="9.1" height="252" fill="transparent"/><path d="M344.0,266 V117.3 Q344.0,115.3 346.0,115.3 H349.0 Q351.0,115.3 351.0,117.3 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 35 · Normal · greedy bot wins 54% · careful bot 100%</title><rect x="352.0" y="14" width="9.1" height="252" fill="transparent"/><path d="M353.0,266 V132.4 Q353.0,130.4 355.0,130.4 H358.1 Q360.1,130.4 360.1,132.4 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 36 · Hard · greedy bot wins 31% · careful bot 87%</title><rect x="361.1" y="14" width="9.1" height="252" fill="transparent"/><path d="M362.1,266 V188.9 Q362.1,186.9 364.1,186.9 H367.2 Q369.2,186.9 369.2,188.9 V266Z" fill="#d98a1f"/></g><g class="hit"><title>Level 37 · Breather · greedy bot wins 80% · careful bot 100%</title><rect x="370.2" y="14" width="9.1" height="252" fill="transparent"/><path d="M371.2,266 V65.4 Q371.2,63.4 373.2,63.4 H376.2 Q378.2,63.4 378.2,65.4 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 38 · Normal · greedy bot wins 47% · careful bot 100%</title><rect x="379.2" y="14" width="9.1" height="252" fill="transparent"/><path d="M380.2,266 V150.1 Q380.2,148.1 382.2,148.1 H385.3 Q387.3,148.1 387.3,150.1 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 39 · Normal · greedy bot wins 47% · careful bot 98%</title><rect x="388.3" y="14" width="9.1" height="252" fill="transparent"/><path d="M389.3,266 V149.6 Q389.3,147.6 391.3,147.6 H394.3 Q396.3,147.6 396.3,149.6 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 40 · Very hard (region end) · greedy bot wins 23% · careful bot 82%</title><rect x="397.3" y="14" width="9.1" height="252" fill="transparent"/><path d="M398.3,266 V210.8 Q398.3,208.8 400.3,208.8 H403.4 Q405.4,208.8 405.4,210.8 V266Z" fill="#b23a24"/></g><g class="hit"><title>Level 41 · Breather · greedy bot wins 88% · careful bot 100%</title><rect x="406.4" y="14" width="9.1" height="252" fill="transparent"/><path d="M407.4,266 V45.7 Q407.4,43.7 409.4,43.7 H412.5 Q414.5,43.7 414.5,45.7 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 42 · Breather · greedy bot wins 73% · careful bot 100%</title><rect x="415.5" y="14" width="9.1" height="252" fill="transparent"/><path d="M416.5,266 V84.5 Q416.5,82.5 418.5,82.5 H421.5 Q423.5,82.5 423.5,84.5 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 43 · Normal · greedy bot wins 51% · careful bot 100%</title><rect x="424.5" y="14" width="9.1" height="252" fill="transparent"/><path d="M425.5,266 V138.5 Q425.5,136.5 427.5,136.5 H430.6 Q432.6,136.5 432.6,138.5 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 44 · Normal · greedy bot wins 46% · careful bot 100%</title><rect x="433.6" y="14" width="9.1" height="252" fill="transparent"/><path d="M434.6,266 V150.8 Q434.6,148.8 436.6,148.8 H439.6 Q441.6,148.8 441.6,150.8 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 45 · Normal · greedy bot wins 95% · careful bot 100%</title><rect x="442.6" y="14" width="9.1" height="252" fill="transparent"/><path d="M443.6,266 V27.8 Q443.6,25.8 445.6,25.8 H448.7 Q450.7,25.8 450.7,27.8 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 46 · Normal · greedy bot wins 66% · careful bot 100%</title><rect x="451.7" y="14" width="9.1" height="252" fill="transparent"/><path d="M452.7,266 V100.7 Q452.7,98.7 454.7,98.7 H457.8 Q459.8,98.7 459.8,100.7 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 47 · Normal · greedy bot wins 44% · careful bot 100%</title><rect x="460.8" y="14" width="9.1" height="252" fill="transparent"/><path d="M461.8,266 V158.4 Q461.8,156.4 463.8,156.4 H466.8 Q468.8,156.4 468.8,158.4 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 48 · Normal · greedy bot wins 44% · careful bot 100%</title><rect x="469.8" y="14" width="9.1" height="252" fill="transparent"/><path d="M470.8,266 V156.1 Q470.8,154.1 472.8,154.1 H475.9 Q477.9,154.1 477.9,156.1 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 49 · Hard · greedy bot wins 28% · careful bot 94%</title><rect x="478.9" y="14" width="9.1" height="252" fill="transparent"/><path d="M479.9,266 V196.9 Q479.9,194.9 481.9,194.9 H484.9 Q486.9,194.9 486.9,196.9 V266Z" fill="#d98a1f"/></g><g class="hit"><title>Level 50 · Breather · greedy bot wins 75% · careful bot 100%</title><rect x="487.9" y="14" width="9.1" height="252" fill="transparent"/><path d="M488.9,266 V80.0 Q488.9,78.0 490.9,78.0 H494.0 Q496.0,78.0 496.0,80.0 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 51 · Normal · greedy bot wins 40% · careful bot 100%</title><rect x="497.0" y="14" width="9.1" height="252" fill="transparent"/><path d="M498.0,266 V168.5 Q498.0,166.5 500.0,166.5 H503.1 Q505.1,166.5 505.1,168.5 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 52 · Normal · greedy bot wins 37% · careful bot 97%</title><rect x="506.1" y="14" width="9.1" height="252" fill="transparent"/><path d="M507.1,266 V173.8 Q507.1,171.8 509.1,171.8 H512.1 Q514.1,171.8 514.1,173.8 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 53 · Hard · greedy bot wins 29% · careful bot 86%</title><rect x="515.1" y="14" width="9.1" height="252" fill="transparent"/><path d="M516.1,266 V194.9 Q516.1,192.9 518.1,192.9 H521.2 Q523.2,192.9 523.2,194.9 V266Z" fill="#d98a1f"/></g><g class="hit"><title>Level 54 · Breather · greedy bot wins 74% · careful bot 100%</title><rect x="524.2" y="14" width="9.1" height="252" fill="transparent"/><path d="M525.2,266 V82.5 Q525.2,80.5 527.2,80.5 H530.2 Q532.2,80.5 532.2,82.5 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 55 · Normal · greedy bot wins 54% · careful bot 100%</title><rect x="533.2" y="14" width="9.1" height="252" fill="transparent"/><path d="M534.2,266 V132.4 Q534.2,130.4 536.2,130.4 H539.3 Q541.3,130.4 541.3,132.4 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 56 · Normal · greedy bot wins 38% · careful bot 100%</title><rect x="542.3" y="14" width="9.1" height="252" fill="transparent"/><path d="M543.3,266 V172.0 Q543.3,170.0 545.3,170.0 H548.4 Q550.4,170.0 550.4,172.0 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 57 · Hard · greedy bot wins 28% · careful bot 100%</title><rect x="551.4" y="14" width="9.1" height="252" fill="transparent"/><path d="M552.4,266 V197.7 Q552.4,195.7 554.4,195.7 H557.4 Q559.4,195.7 559.4,197.7 V266Z" fill="#d98a1f"/></g><g class="hit"><title>Level 58 · Breather · greedy bot wins 68% · careful bot 100%</title><rect x="560.4" y="14" width="9.1" height="252" fill="transparent"/><path d="M561.4,266 V95.6 Q561.4,93.6 563.4,93.6 H566.5 Q568.5,93.6 568.5,95.6 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 59 · Normal · greedy bot wins 41% · careful bot 100%</title><rect x="569.5" y="14" width="9.1" height="252" fill="transparent"/><path d="M570.5,266 V164.7 Q570.5,162.7 572.5,162.7 H575.5 Q577.5,162.7 577.5,164.7 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 60 · Very hard (region end) · greedy bot wins 21% · careful bot 83%</title><rect x="578.5" y="14" width="9.1" height="252" fill="transparent"/><path d="M579.5,266 V214.6 Q579.5,212.6 581.5,212.6 H584.6 Q586.6,212.6 586.6,214.6 V266Z" fill="#b23a24"/></g><g class="hit"><title>Level 61 · Breather · greedy bot wins 87% · careful bot 100%</title><rect x="587.6" y="14" width="9.1" height="252" fill="transparent"/><path d="M588.6,266 V48.5 Q588.6,46.5 590.6,46.5 H593.7 Q595.7,46.5 595.7,48.5 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 62 · Breather · greedy bot wins 75% · careful bot 100%</title><rect x="596.7" y="14" width="9.1" height="252" fill="transparent"/><path d="M597.7,266 V78.5 Q597.7,76.5 599.7,76.5 H602.7 Q604.7,76.5 604.7,78.5 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 63 · Normal · greedy bot wins 46% · careful bot 100%</title><rect x="605.7" y="14" width="9.1" height="252" fill="transparent"/><path d="M606.7,266 V151.6 Q606.7,149.6 608.7,149.6 H611.8 Q613.8,149.6 613.8,151.6 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 64 · Normal · greedy bot wins 36% · careful bot 100%</title><rect x="614.8" y="14" width="9.1" height="252" fill="transparent"/><path d="M615.8,266 V176.8 Q615.8,174.8 617.8,174.8 H620.8 Q622.8,174.8 622.8,176.8 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 65 · Normal · greedy bot wins 40% · careful bot 100%</title><rect x="623.8" y="14" width="9.1" height="252" fill="transparent"/><path d="M624.8,266 V166.7 Q624.8,164.7 626.8,164.7 H629.9 Q631.9,164.7 631.9,166.7 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 66 · Hard · greedy bot wins 22% · careful bot 84%</title><rect x="632.9" y="14" width="9.1" height="252" fill="transparent"/><path d="M633.9,266 V211.6 Q633.9,209.6 635.9,209.6 H639.0 Q641.0,209.6 641.0,211.6 V266Z" fill="#d98a1f"/></g><g class="hit"><title>Level 67 · Breather · greedy bot wins 70% · careful bot 100%</title><rect x="642.0" y="14" width="9.1" height="252" fill="transparent"/><path d="M643.0,266 V90.8 Q643.0,88.8 645.0,88.8 H648.0 Q650.0,88.8 650.0,90.8 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 68 · Normal · greedy bot wins 43% · careful bot 100%</title><rect x="651.0" y="14" width="9.1" height="252" fill="transparent"/><path d="M652.0,266 V159.1 Q652.0,157.1 654.0,157.1 H657.1 Q659.1,157.1 659.1,159.1 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 69 · Normal · greedy bot wins 35% · careful bot 100%</title><rect x="660.1" y="14" width="9.1" height="252" fill="transparent"/><path d="M661.1,266 V180.3 Q661.1,178.3 663.1,178.3 H666.1 Q668.1,178.3 668.1,180.3 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 70 · Hard · greedy bot wins 27% · careful bot 90%</title><rect x="669.1" y="14" width="9.1" height="252" fill="transparent"/><path d="M670.1,266 V200.0 Q670.1,198.0 672.1,198.0 H675.2 Q677.2,198.0 677.2,200.0 V266Z" fill="#d98a1f"/></g><g class="hit"><title>Level 71 · Breather · greedy bot wins 65% · careful bot 100%</title><rect x="678.2" y="14" width="9.1" height="252" fill="transparent"/><path d="M679.2,266 V104.7 Q679.2,102.7 681.2,102.7 H684.3 Q686.3,102.7 686.3,104.7 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 72 · Normal · greedy bot wins 36% · careful bot 100%</title><rect x="687.3" y="14" width="9.1" height="252" fill="transparent"/><path d="M688.3,266 V176.8 Q688.3,174.8 690.3,174.8 H693.3 Q695.3,174.8 695.3,176.8 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 73 · Normal · greedy bot wins 34% · careful bot 100%</title><rect x="696.3" y="14" width="9.1" height="252" fill="transparent"/><path d="M697.3,266 V181.6 Q697.3,179.6 699.3,179.6 H702.4 Q704.4,179.6 704.4,181.6 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 74 · Normal · greedy bot wins 30% · careful bot 100%</title><rect x="705.4" y="14" width="9.1" height="252" fill="transparent"/><path d="M706.4,266 V191.1 Q706.4,189.1 708.4,189.1 H711.4 Q713.4,189.1 713.4,191.1 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 75 · Hard · greedy bot wins 24% · careful bot 100%</title><rect x="714.4" y="14" width="9.1" height="252" fill="transparent"/><path d="M715.4,266 V207.0 Q715.4,205.0 717.4,205.0 H720.5 Q722.5,205.0 722.5,207.0 V266Z" fill="#d98a1f"/></g><g class="hit"><title>Level 76 · Breather · greedy bot wins 65% · careful bot 100%</title><rect x="723.5" y="14" width="9.1" height="252" fill="transparent"/><path d="M724.5,266 V104.7 Q724.5,102.7 726.5,102.7 H729.6 Q731.6,102.7 731.6,104.7 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 77 · Normal · greedy bot wins 37% · careful bot 92%</title><rect x="732.6" y="14" width="9.1" height="252" fill="transparent"/><path d="M733.6,266 V175.3 Q733.6,173.3 735.6,173.3 H738.6 Q740.6,173.3 740.6,175.3 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 78 · Normal · greedy bot wins 38% · careful bot 100%</title><rect x="741.6" y="14" width="9.1" height="252" fill="transparent"/><path d="M742.6,266 V172.2 Q742.6,170.2 744.6,170.2 H747.7 Q749.7,170.2 749.7,172.2 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 79 · Normal · greedy bot wins 40% · careful bot 100%</title><rect x="750.7" y="14" width="9.1" height="252" fill="transparent"/><path d="M751.7,266 V166.9 Q751.7,164.9 753.7,164.9 H756.7 Q758.7,164.9 758.7,166.9 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 80 · Very hard (region end) · greedy bot wins 20% · careful bot 78%</title><rect x="759.7" y="14" width="9.1" height="252" fill="transparent"/><path d="M760.7,266 V216.3 Q760.7,214.3 762.7,214.3 H765.8 Q767.8,214.3 767.8,216.3 V266Z" fill="#b23a24"/></g><g class="hit"><title>Level 81 · Breather · greedy bot wins 83% · careful bot 100%</title><rect x="768.8" y="14" width="9.1" height="252" fill="transparent"/><path d="M769.8,266 V58.1 Q769.8,56.1 771.8,56.1 H774.9 Q776.9,56.1 776.9,58.1 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 82 · Breather · greedy bot wins 78% · careful bot 100%</title><rect x="777.9" y="14" width="9.1" height="252" fill="transparent"/><path d="M778.9,266 V71.4 Q778.9,69.4 780.9,69.4 H783.9 Q785.9,69.4 785.9,71.4 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 83 · Normal · greedy bot wins 42% · careful bot 100%</title><rect x="786.9" y="14" width="9.1" height="252" fill="transparent"/><path d="M787.9,266 V162.7 Q787.9,160.7 789.9,160.7 H793.0 Q795.0,160.7 795.0,162.7 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 84 · Normal · greedy bot wins 39% · careful bot 100%</title><rect x="796.0" y="14" width="9.1" height="252" fill="transparent"/><path d="M797.0,266 V168.7 Q797.0,166.7 799.0,166.7 H802.0 Q804.0,166.7 804.0,168.7 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 85 · Normal · greedy bot wins 38% · careful bot 100%</title><rect x="805.0" y="14" width="9.1" height="252" fill="transparent"/><path d="M806.0,266 V171.0 Q806.0,169.0 808.0,169.0 H811.1 Q813.1,169.0 813.1,171.0 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 86 · Hard · greedy bot wins 23% · careful bot 84%</title><rect x="814.1" y="14" width="9.1" height="252" fill="transparent"/><path d="M815.1,266 V210.5 Q815.1,208.5 817.1,208.5 H820.2 Q822.2,208.5 822.2,210.5 V266Z" fill="#d98a1f"/></g><g class="hit"><title>Level 87 · Breather · greedy bot wins 65% · careful bot 100%</title><rect x="823.2" y="14" width="9.1" height="252" fill="transparent"/><path d="M824.2,266 V103.2 Q824.2,101.2 826.2,101.2 H829.2 Q831.2,101.2 831.2,103.2 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 88 · Normal · greedy bot wins 38% · careful bot 100%</title><rect x="832.2" y="14" width="9.1" height="252" fill="transparent"/><path d="M833.2,266 V172.5 Q833.2,170.5 835.2,170.5 H838.3 Q840.3,170.5 840.3,172.5 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 89 · Normal · greedy bot wins 32% · careful bot 100%</title><rect x="841.3" y="14" width="9.1" height="252" fill="transparent"/><path d="M842.3,266 V187.9 Q842.3,185.9 844.3,185.9 H847.3 Q849.3,185.9 849.3,187.9 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 90 · Hard · greedy bot wins 27% · careful bot 100%</title><rect x="850.3" y="14" width="9.1" height="252" fill="transparent"/><path d="M851.3,266 V201.0 Q851.3,199.0 853.3,199.0 H856.4 Q858.4,199.0 858.4,201.0 V266Z" fill="#d98a1f"/></g><g class="hit"><title>Level 91 · Breather · greedy bot wins 66% · careful bot 100%</title><rect x="859.4" y="14" width="9.1" height="252" fill="transparent"/><path d="M860.4,266 V102.7 Q860.4,100.7 862.4,100.7 H865.5 Q867.5,100.7 867.5,102.7 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 92 · Normal · greedy bot wins 39% · careful bot 100%</title><rect x="868.5" y="14" width="9.1" height="252" fill="transparent"/><path d="M869.5,266 V169.5 Q869.5,167.5 871.5,167.5 H874.5 Q876.5,167.5 876.5,169.5 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 93 · Normal · greedy bot wins 33% · careful bot 100%</title><rect x="877.5" y="14" width="9.1" height="252" fill="transparent"/><path d="M878.5,266 V184.3 Q878.5,182.3 880.5,182.3 H883.6 Q885.6,182.3 885.6,184.3 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 94 · Hard · greedy bot wins 24% · careful bot 90%</title><rect x="886.6" y="14" width="9.1" height="252" fill="transparent"/><path d="M887.6,266 V206.8 Q887.6,204.8 889.6,204.8 H892.6 Q894.6,204.8 894.6,206.8 V266Z" fill="#d98a1f"/></g><g class="hit"><title>Level 95 · Breather · greedy bot wins 64% · careful bot 100%</title><rect x="895.6" y="14" width="9.1" height="252" fill="transparent"/><path d="M896.6,266 V106.0 Q896.6,104.0 898.6,104.0 H901.7 Q903.7,104.0 903.7,106.0 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 96 · Normal · greedy bot wins 36% · careful bot 100%</title><rect x="904.7" y="14" width="9.1" height="252" fill="transparent"/><path d="M905.7,266 V176.3 Q905.7,174.3 907.7,174.3 H910.8 Q912.8,174.3 912.8,176.3 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 97 · Normal · greedy bot wins 32% · careful bot 100%</title><rect x="913.8" y="14" width="9.1" height="252" fill="transparent"/><path d="M914.8,266 V186.1 Q914.8,184.1 916.8,184.1 H919.8 Q921.8,184.1 921.8,186.1 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 98 · Normal · greedy bot wins 36% · careful bot 95%</title><rect x="922.8" y="14" width="9.1" height="252" fill="transparent"/><path d="M923.8,266 V177.8 Q923.8,175.8 925.8,175.8 H928.9 Q930.9,175.8 930.9,177.8 V266Z" fill="#3a6fb5"/></g><g class="hit"><title>Level 99 · Breather · greedy bot wins 60% · careful bot 100%</title><rect x="931.9" y="14" width="9.1" height="252" fill="transparent"/><path d="M932.9,266 V117.8 Q932.9,115.8 934.9,115.8 H937.9 Q939.9,115.8 939.9,117.8 V266Z" fill="#1fa58a"/></g><g class="hit"><title>Level 100 · Very hard (region end) · greedy bot wins 18% · careful bot 80%</title><rect x="940.9" y="14" width="9.1" height="252" fill="transparent"/><path d="M941.9,266 V222.1 Q941.9,220.1 943.9,220.1 H947.0 Q949.0,220.1 949.0,222.1 V266Z" fill="#b23a24"/></g><text x="48.5" y="286" text-anchor="middle" class="ax">1</text><text x="220.7" y="286" text-anchor="middle" class="ax">20</text><text x="401.9" y="286" text-anchor="middle" class="ax">40</text><text x="583.1" y="286" text-anchor="middle" class="ax">60</text><text x="764.3" y="286" text-anchor="middle" class="ax">80</text><text x="945.5" y="286" text-anchor="middle" class="ax">100</text><text x="497.0" y="299" text-anchor="middle" class="ax">level (regions of 20)</text></svg></div>
+    </div>
+    <p class="note">Greedy-bot win rate per level (hover a bar for both bots). Two obstacles enter on gentle teaching levels: a blocker that wakes after N moves at level 32, a locked piece and its key at 45, both together from 55. Source: the game's level-measurement file.</p>
+
+    <h3>3 · Balance checked with 2,000 simulated players <span class="tag sim">simulated</span></h3>
+    <p>Before any real player, a simulation plays levels 1–100 with the exact economy settings and the measured level difficulty. Behaviour rates (how often a player takes the ×2 video, accepts a continue, wins after it) are estimates, so the curve is trusted for its shape, not its absolute values. The design targets: the median player should hold 400–1,000 coins at level 20 (simulated: 920), and nobody should be blocked without paying.</p>
+    <div class="chartbox">
+      <div class="legend"><span><i class="line" style="background:#3a6fb5"></i>Median player</span><span><i class="line" style="background:#d98a1f"></i>Weakest 10% of players</span></div>
+      <div class="chartscroll"><svg class="chart" viewBox="0 0 960 280" role="img" aria-labelledby="cc-t"><title id="cc-t">Coin balance after each level for simulated non-paying players: median and weakest 10 percent, against the 500-coin first continue price</title><line x1="52" x2="890" y1="246.0" y2="246.0" stroke="#e6e2da" stroke-width="1"/><text x="44" y="250.0" text-anchor="end" class="ax">0</text><line x1="52" x2="890" y1="188.0" y2="188.0" stroke="#e6e2da" stroke-width="1"/><text x="44" y="192.0" text-anchor="end" class="ax">400</text><line x1="52" x2="890" y1="130.0" y2="130.0" stroke="#e6e2da" stroke-width="1"/><text x="44" y="134.0" text-anchor="end" class="ax">800</text><line x1="52" x2="890" y1="72.0" y2="72.0" stroke="#e6e2da" stroke-width="1"/><text x="44" y="76.0" text-anchor="end" class="ax">1,200</text><line x1="52" x2="890" y1="14.0" y2="14.0" stroke="#e6e2da" stroke-width="1"/><text x="44" y="18.0" text-anchor="end" class="ax">1,600</text><line x1="52" x2="890" y1="173.5" y2="173.5" stroke="#1c1a22" stroke-width="1" stroke-dasharray="4 4" stroke-opacity=".6"/><text x="58" y="167.5" class="ax">500 coins = first continue price</text><polyline points="52.0,237.3 60.5,232.9 68.9,192.4 77.4,183.6 85.9,179.3 94.3,170.6 102.8,166.2 111.3,161.9 119.7,157.6 128.2,148.9 136.6,144.5 145.1,140.1 153.6,133.6 162.0,133.6 170.5,177.9 179.0,171.3 187.4,171.3 195.9,164.8 204.4,162.6 212.8,112.6 221.3,108.2 229.8,112.6 238.2,145.9 246.7,148.1 255.2,145.9 263.6,150.3 272.1,172.8 280.5,179.3 289.0,177.1 297.5,170.6 305.9,164.1 314.4,157.6 322.9,155.4 331.3,151.0 339.8,151.0 348.3,155.4 356.7,155.4 365.2,173.5 373.7,173.5 382.1,125.6 390.6,119.1 399.1,116.9 407.5,114.8 416.0,116.9 424.4,112.6 432.9,112.6 441.4,132.2 449.8,143.8 458.3,150.3 466.8,148.1 475.2,152.5 483.7,165.5 492.2,169.9 500.6,166.2 509.1,166.2 517.6,168.4 526.0,168.4 534.5,166.2 542.9,166.2 551.4,124.2 559.9,120.6 568.3,118.4 576.8,125.6 585.3,137.2 593.7,146.7 602.2,161.2 610.7,160.4 619.1,165.5 627.6,170.6 636.1,171.3 644.5,167.7 653.0,169.1 661.5,171.3 669.9,174.9 678.4,177.9 686.8,174.9 695.3,178.6 703.8,179.3 712.2,180.0 720.7,133.6 729.2,130.0 737.6,127.1 746.1,130.7 754.6,142.3 763.0,154.6 771.5,167.7 780.0,165.5 788.4,169.1 796.9,172.8 805.4,172.1 813.8,170.6 822.3,173.5 830.7,177.9 839.2,178.6 847.7,177.1 856.1,178.6 864.6,180.0 873.1,181.5 881.5,179.3 890.0,133.6" fill="none" stroke="#3a6fb5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="890.0" cy="133.6" r="4" fill="#3a6fb5" stroke="#fff" stroke-width="2"/><text x="898.0" y="137.6" class="lab">median</text><polyline points="52.0,237.3 60.5,232.9 68.9,192.4 77.4,188.0 85.9,183.6 94.3,179.3 102.8,174.9 111.3,166.2 119.7,166.2 128.2,212.6 136.6,212.6 145.1,208.3 153.6,206.1 162.0,201.8 170.5,197.4 179.0,190.9 187.4,186.6 195.9,182.2 204.4,226.4 212.8,178.6 221.3,176.4 229.8,180.8 238.2,218.4 246.7,218.4 255.2,218.4 263.6,216.3 272.1,211.9 280.5,205.4 289.0,203.2 297.5,198.1 305.9,194.5 314.4,188.0 322.9,203.9 331.3,211.9 339.8,217.0 348.3,214.8 356.7,210.5 365.2,208.3 373.7,203.9 382.1,158.3 390.6,161.2 399.1,174.9 407.5,191.6 416.0,193.8 424.4,187.3 432.9,187.3 441.4,203.2 449.8,211.9 458.3,218.4 466.8,214.1 475.2,214.1 483.7,214.1 492.2,211.9 500.6,207.6 509.1,207.6 517.6,212.6 526.0,219.2 534.5,217.0 542.9,219.2 551.4,173.5 559.9,171.3 568.3,173.5 576.8,198.1 585.3,215.6 593.7,217.0 602.2,217.7 610.7,213.4 619.1,211.9 627.6,214.1 636.1,214.8 644.5,211.9 653.0,218.4 661.5,221.4 669.9,222.8 678.4,220.6 686.8,217.0 695.3,218.4 703.8,219.2 712.2,219.2 720.7,174.2 729.2,173.5 737.6,177.9 746.1,203.2 754.6,207.6 763.0,213.4 771.5,215.6 780.0,212.6 788.4,215.6 796.9,219.9 805.4,219.9 813.8,217.0 822.3,218.4 830.7,218.4 839.2,218.4 847.7,215.6 856.1,217.7 864.6,220.6 873.1,221.4 881.5,220.6 890.0,175.7" fill="none" stroke="#d98a1f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="890.0" cy="175.7" r="4" fill="#d98a1f" stroke="#fff" stroke-width="2"/><text x="898.0" y="179.7" class="lab">weakest 10%</text><g class="hit"><title>Level 1 · median 60 coins · weakest 10% 60 · attempts per level 1.00</title><rect x="47.8" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 2 · median 90 coins · weakest 10% 90 · attempts per level 1.00</title><rect x="56.2" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 3 · median 370 coins · weakest 10% 370 · attempts per level 1.00</title><rect x="64.7" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 4 · median 430 coins · weakest 10% 400 · attempts per level 1.00</title><rect x="73.2" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 5 · median 460 coins · weakest 10% 430 · attempts per level 1.00</title><rect x="81.6" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 6 · median 520 coins · weakest 10% 460 · attempts per level 1.00</title><rect x="90.1" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 7 · median 550 coins · weakest 10% 490 · attempts per level 1.05</title><rect x="98.6" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 8 · median 580 coins · weakest 10% 550 · attempts per level 1.00</title><rect x="107.0" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 9 · median 610 coins · weakest 10% 550 · attempts per level 1.07</title><rect x="115.5" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 10 · median 670 coins · weakest 10% 230 · attempts per level 1.07</title><rect x="123.9" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 11 · median 700 coins · weakest 10% 230 · attempts per level 1.09</title><rect x="132.4" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 12 · median 730 coins · weakest 10% 260 · attempts per level 1.04</title><rect x="140.9" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 13 · median 775 coins · weakest 10% 275 · attempts per level 1.23</title><rect x="149.3" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 14 · median 775 coins · weakest 10% 305 · attempts per level 1.25</title><rect x="157.8" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 15 · median 470 coins · weakest 10% 335 · attempts per level 1.25</title><rect x="166.3" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 16 · median 515 coins · weakest 10% 380 · attempts per level 1.10</title><rect x="174.7" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 17 · median 515 coins · weakest 10% 410 · attempts per level 1.24</title><rect x="183.2" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 18 · median 560 coins · weakest 10% 440 · attempts per level 1.37</title><rect x="191.7" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 19 · median 575 coins · weakest 10% 135 · attempts per level 1.32</title><rect x="200.1" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 20 · median 920 coins · weakest 10% 465 · attempts per level 1.39</title><rect x="208.6" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 21 · median 950 coins · weakest 10% 480 · attempts per level 1.12</title><rect x="217.1" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 22 · median 920 coins · weakest 10% 450 · attempts per level 1.29</title><rect x="225.5" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 23 · median 690 coins · weakest 10% 190 · attempts per level 1.30</title><rect x="234.0" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 24 · median 675 coins · weakest 10% 190 · attempts per level 1.35</title><rect x="242.5" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 25 · median 690 coins · weakest 10% 190 · attempts per level 1.20</title><rect x="250.9" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 26 · median 660 coins · weakest 10% 205 · attempts per level 1.46</title><rect x="259.4" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 27 · median 505 coins · weakest 10% 235 · attempts per level 1.40</title><rect x="267.8" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 28 · median 460 coins · weakest 10% 280 · attempts per level 1.52</title><rect x="276.3" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 29 · median 475 coins · weakest 10% 295 · attempts per level 1.44</title><rect x="284.8" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 30 · median 520 coins · weakest 10% 330 · attempts per level 1.59</title><rect x="293.2" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 31 · median 565 coins · weakest 10% 355 · attempts per level 1.07</title><rect x="301.7" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 32 · median 610 coins · weakest 10% 400 · attempts per level 1.00</title><rect x="310.2" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 33 · median 625 coins · weakest 10% 290 · attempts per level 1.14</title><rect x="318.6" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 34 · median 655 coins · weakest 10% 235 · attempts per level 1.20</title><rect x="327.1" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 35 · median 655 coins · weakest 10% 200 · attempts per level 1.26</title><rect x="335.6" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 36 · median 625 coins · weakest 10% 215 · attempts per level 1.52</title><rect x="344.0" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 37 · median 625 coins · weakest 10% 245 · attempts per level 1.10</title><rect x="352.5" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 38 · median 500 coins · weakest 10% 260 · attempts per level 1.35</title><rect x="361.0" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 39 · median 500 coins · weakest 10% 290 · attempts per level 1.34</title><rect x="369.4" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 40 · median 830 coins · weakest 10% 605 · attempts per level 1.71</title><rect x="377.9" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 41 · median 875 coins · weakest 10% 585 · attempts per level 1.05</title><rect x="386.4" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 42 · median 890 coins · weakest 10% 490 · attempts per level 1.14</title><rect x="394.8" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 43 · median 905 coins · weakest 10% 375 · attempts per level 1.29</title><rect x="403.3" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 44 · median 890 coins · weakest 10% 360 · attempts per level 1.30</title><rect x="411.7" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 45 · median 920 coins · weakest 10% 405 · attempts per level 1.02</title><rect x="420.2" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 46 · median 920 coins · weakest 10% 405 · attempts per level 1.18</title><rect x="428.7" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 47 · median 785 coins · weakest 10% 295 · attempts per level 1.38</title><rect x="437.1" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 48 · median 705 coins · weakest 10% 235 · attempts per level 1.36</title><rect x="445.6" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 49 · median 660 coins · weakest 10% 190 · attempts per level 1.60</title><rect x="454.1" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 50 · median 675 coins · weakest 10% 220 · attempts per level 1.14</title><rect x="462.5" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 51 · median 645 coins · weakest 10% 220 · attempts per level 1.46</title><rect x="471.0" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 52 · median 555 coins · weakest 10% 220 · attempts per level 1.53</title><rect x="479.5" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 53 · median 525 coins · weakest 10% 235 · attempts per level 1.67</title><rect x="487.9" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 54 · median 550 coins · weakest 10% 265 · attempts per level 1.17</title><rect x="496.4" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 55 · median 550 coins · weakest 10% 265 · attempts per level 1.36</title><rect x="504.9" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 56 · median 535 coins · weakest 10% 230 · attempts per level 1.52</title><rect x="513.3" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 57 · median 535 coins · weakest 10% 185 · attempts per level 1.70</title><rect x="521.8" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 58 · median 550 coins · weakest 10% 200 · attempts per level 1.22</title><rect x="530.3" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 59 · median 550 coins · weakest 10% 185 · attempts per level 1.47</title><rect x="538.7" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 60 · median 840 coins · weakest 10% 500 · attempts per level 1.91</title><rect x="547.2" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 61 · median 865 coins · weakest 10% 515 · attempts per level 1.07</title><rect x="555.6" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 62 · median 880 coins · weakest 10% 500 · attempts per level 1.14</title><rect x="564.1" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 63 · median 830 coins · weakest 10% 330 · attempts per level 1.40</title><rect x="572.6" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 64 · median 750 coins · weakest 10% 210 · attempts per level 1.51</title><rect x="581.0" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 65 · median 685 coins · weakest 10% 200 · attempts per level 1.43</title><rect x="589.5" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 66 · median 585 coins · weakest 10% 195 · attempts per level 1.85</title><rect x="598.0" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 67 · median 590 coins · weakest 10% 225 · attempts per level 1.20</title><rect x="606.4" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 68 · median 555 coins · weakest 10% 235 · attempts per level 1.47</title><rect x="614.9" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 69 · median 520 coins · weakest 10% 220 · attempts per level 1.59</title><rect x="623.4" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 70 · median 515 coins · weakest 10% 215 · attempts per level 1.79</title><rect x="631.8" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 71 · median 540 coins · weakest 10% 235 · attempts per level 1.26</title><rect x="640.3" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 72 · median 530 coins · weakest 10% 190 · attempts per level 1.60</title><rect x="648.8" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 73 · median 515 coins · weakest 10% 170 · attempts per level 1.62</title><rect x="657.2" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 74 · median 490 coins · weakest 10% 160 · attempts per level 1.70</title><rect x="665.7" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 75 · median 470 coins · weakest 10% 175 · attempts per level 1.80</title><rect x="674.2" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 76 · median 490 coins · weakest 10% 200 · attempts per level 1.26</title><rect x="682.6" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 77 · median 465 coins · weakest 10% 190 · attempts per level 1.58</title><rect x="691.1" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 78 · median 460 coins · weakest 10% 185 · attempts per level 1.58</title><rect x="699.5" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 79 · median 455 coins · weakest 10% 185 · attempts per level 1.53</title><rect x="708.0" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 80 · median 775 coins · weakest 10% 495 · attempts per level 2.10</title><rect x="716.5" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 81 · median 800 coins · weakest 10% 500 · attempts per level 1.08</title><rect x="724.9" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 82 · median 820 coins · weakest 10% 470 · attempts per level 1.14</title><rect x="733.4" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 83 · median 795 coins · weakest 10% 295 · attempts per level 1.42</title><rect x="741.9" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 84 · median 715 coins · weakest 10% 265 · attempts per level 1.48</title><rect x="750.3" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 85 · median 630 coins · weakest 10% 225 · attempts per level 1.50</title><rect x="758.8" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 86 · median 540 coins · weakest 10% 210 · attempts per level 1.89</title><rect x="767.3" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 87 · median 555 coins · weakest 10% 230 · attempts per level 1.26</title><rect x="775.7" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 88 · median 530 coins · weakest 10% 210 · attempts per level 1.57</title><rect x="784.2" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 89 · median 505 coins · weakest 10% 180 · attempts per level 1.69</title><rect x="792.7" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 90 · median 510 coins · weakest 10% 180 · attempts per level 1.73</title><rect x="801.1" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 91 · median 520 coins · weakest 10% 200 · attempts per level 1.28</title><rect x="809.6" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 92 · median 500 coins · weakest 10% 190 · attempts per level 1.55</title><rect x="818.1" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 93 · median 470 coins · weakest 10% 190 · attempts per level 1.68</title><rect x="826.5" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 94 · median 465 coins · weakest 10% 190 · attempts per level 1.88</title><rect x="835.0" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 95 · median 475 coins · weakest 10% 210 · attempts per level 1.27</title><rect x="843.4" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 96 · median 465 coins · weakest 10% 195 · attempts per level 1.63</title><rect x="851.9" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 97 · median 455 coins · weakest 10% 175 · attempts per level 1.65</title><rect x="860.4" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 98 · median 445 coins · weakest 10% 170 · attempts per level 1.64</title><rect x="868.8" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 99 · median 460 coins · weakest 10% 175 · attempts per level 1.36</title><rect x="877.3" y="14" width="8.5" height="232" fill="transparent"/></g><g class="hit"><title>Level 100 · median 775 coins · weakest 10% 485 · attempts per level 2.13</title><rect x="885.8" y="14" width="8.5" height="232" fill="transparent"/></g><text x="52.0" y="266" text-anchor="middle" class="ax">1</text><text x="212.8" y="266" text-anchor="middle" class="ax">20</text><text x="382.1" y="266" text-anchor="middle" class="ax">40</text><text x="551.4" y="266" text-anchor="middle" class="ax">60</text><text x="720.7" y="266" text-anchor="middle" class="ax">80</text><text x="890.0" y="266" text-anchor="middle" class="ax">100</text><text x="471.0" y="279" text-anchor="middle" class="ax">level</text></svg></div>
+    </div>
+    <p>How to read it: coins circulate instead of piling up. After region 1, coins earned and spent per player stay within about 10% of each other in every region, and the region-end decoration reward refills the balance. The weakest 10% sit below the first continue price on 74 of the 80 levels after region 1: that is where the shop matters, while waiting for lives always lets them continue for free.</p>
+    <div class="tablewrap"><table class="nw">
+      <thead><tr><th>Region</th><th class="n">Median coins at end</th><th class="n">Weakest 10%</th><th class="n">Attempts per level</th><th class="n">Earned / spent per player</th></tr></thead>
+      <tbody>
+        <tr><td>1 · levels 1–20</td><td class="n">920</td><td class="n">465</td><td class="n">1.12</td><td class="n">1,476 / 582</td></tr>
+        <tr><td>2 · levels 21–40</td><td class="n">830</td><td class="n">605</td><td class="n">1.32</td><td class="n">1,327 / 1,278</td></tr>
+        <tr><td>3 · levels 41–60</td><td class="n">840</td><td class="n">500</td><td class="n">1.37</td><td class="n">1,324 / 1,342</td></tr>
+        <tr><td>4 · levels 61–80</td><td class="n">775</td><td class="n">495</td><td class="n">1.52</td><td class="n">1,398 / 1,483</td></tr>
+        <tr><td>5 · levels 81–100</td><td class="n">775</td><td class="n">485</td><td class="n">1.54</td><td class="n">1,355 / 1,380</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Simulated, non-paying players. Attempts per level rise slowly from region to region. Continues and boosters count as rescues here and lower the figure; without them the typical simulated player needed 1.49 attempts on levels 11–20 and 2.19 on 21–30, against a common puzzle target of 1.5 and 2.</p>
+
+    <h3>4 · Revenue model: three lines designed together</h3>
+    <p>Rewarded videos the player chooses, interstitials only at calm moments, and in-app purchases of coins and offers. Prices are App Store USD tiers. <strong>Expected mix (estimated, typical for hybrid-casual puzzle): ads 60–75%, IAP 25–40%.</strong> The three levers I expect to move ARPDAU most: when interstitials start and how often they show, how often the continue offer is taken, and the timing and value of the starter pack.</p>
+
+    <div class="two">
+      <div>
+        <h4>IAP ladder</h4>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Product</th><th class="n">USD</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>1,000 coins</td><td class="n">0.99</td><td>base rate</td></tr>
+            <tr><td>3,500 coins</td><td class="n">2.99</td><td>+15%</td></tr>
+            <tr><td>6,500 coins</td><td class="n">4.99</td><td>+28% · most popular</td></tr>
+            <tr><td>14,000 coins</td><td class="n">9.99</td><td>+38%</td></tr>
+            <tr><td>32,000 coins</td><td class="n">19.99</td><td>+58% · best value</td></tr>
+            <tr><td>Starter pack: 3,000 coins, 2 of each booster, 60 min unlimited lives</td><td class="n">1.99</td><td>2.4×; once, after level 10, 72 h timer</td></tr>
+            <tr><td>Remove ads + 1,500 coins</td><td class="n">4.99</td><td>offered after the 3rd interstitial</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Bonus % is computed from the coins-per-dollar of the smallest pack and rounded down. Offers: at most 2 a day, 20 min apart, none in the first 10 minutes.</p>
+      </div>
+      <div>
+        <h4>Rewarded placements (all optional)</h4>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Placement → reward</th><th class="n">Cap</th></tr></thead>
+          <tbody>
+            <tr><td>Win card → coins ×2</td><td class="n">10/day</td></tr>
+            <tr><td>Lose card → +1 holding slot</td><td class="n">1/attempt</td></tr>
+            <tr><td>Out of lives → +1 life</td><td class="n">3/day</td></tr>
+            <tr><td>Daily reward → ×2</td><td class="n">1/day</td></tr>
+            <tr><td>Shop → 50 coins</td><td class="n">3/day</td></tr>
+            <tr><td>Booster stock 0 → 1 booster</td><td class="n">3/day</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">At most 20 rewarded videos a day. If no ad loads, the continue slot is a gift: never a forced payment.</p>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Interstitial rules</span>
+      <p>Only on the win card after the player taps Continue. Starts once level 11 is won, then every 2 wins, at least 120 s apart, at most 6 per session and 15 per day, never more than 20% of play time. <strong>No banner</strong>: the board and holding row use the whole screen and the revenue share would be small (estimated). <strong>Never</strong>: in the first session or first 10 minutes, in the tutorial, after a loss, during a level, within 60 s of a rewarded video, right after an offer, for players who have bought anything, or on a level that introduces something new.</p>
+    </div>
+
+    <h3>5 · Device test → fixes</h3>
+    <p>No build moves on until I have played it on a phone. The first Unity build on my iPhone 14 (build 5) surfaced five problems; all were closed and re-checked on device in build 11:</p>
+    <ul class="plain">
+      <li><strong>Pieces stuttered while moving.</strong> A frame-by-frame position log found two causes: a one-frame pause at every corner of the path, and raw frame-time jitter leaking into the step. Both fixed and pinned by a test.</li>
+      <li><strong>A decoration button did not respond</strong> in a scrolling list: a tap that moved a few pixels was discarded as a scroll. The threshold is now set in millimetres, not pixels; fixed in the shop and the map too.</li>
+      <li><strong>The top bar sat too low</strong> on the screen: replaced with a rule that pins it to every phone's safe area instead of a hand-tuned offset.</li>
+      <li><strong>Tapping a piece behind selected the one in front</strong> (tall pieces overlap the cell behind): tap targets now follow the visible body and prefer playable units.</li>
+      <li><strong>The board shadow was cut</strong> at the image edge: the shadow now fades before the edge.</li>
     </ul>
-    <p>BeeFleet plans delivery routes for logistics fleets and guides drivers through them. I co-founded the company behind it and lead its engineering and product decisions.</p>
+    <p>A sixth change came from how I played: fast tappers waited for animations. A catch-up mode shortens goal clearing and piece movement when taps queue up; on level 28 with taps 120 ms apart, the wait after the last tap fell from 25.7 s to 5.1 s, while calm play keeps the original timing. Still open: the "is it clear in 30 seconds?" check by someone who has never seen the game.</p>
+
+    <h3>6 · What I will measure first, and the reaction written in advance</h3>
+    <p>Five numbers for the first test, each with a threshold and a prepared change, so the result can't be argued away afterwards. Thresholds are estimates.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Metric</th><th>Threshold</th><th>Prepared change</th></tr></thead>
+      <tbody>
+        <tr><td>Continue offer acceptance (video + coins, per show)</td><td>&lt; 25%</td><td>First continue 500 → 400 coins (above 60%: 600)</td></tr>
+        <tr><td>Rewarded videos per DAU</td><td>&lt; 2</td><td>Bigger ×2 button on the win card; badge on the free-coins video</td></tr>
+        <tr><td>D1 retention and interstitials per DAU</td><td>D1 &lt; 30%</td><td>Interstitials start at level 16, every 3 wins: loosen ads first, then difficulty</td></tr>
+        <tr><td>Loss and drop-off by level (hard and region-end levels)</td><td>&gt; 8% on a level</td><td>That level gets easier (+8 points greedy win rate)</td></tr>
+        <tr><td>Starter pack conversion (players who saw it)</td><td>&lt; 1%</td><td>Show it after level 14, then add 1,000 coins</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="decide">
+  <div class="wrap">
+    <p class="eyebrow">Process</p>
+    <h2>How I decide what ships, and what dies</h2>
+    <p class="meta">One pipeline for every game, with gates where I make the call. Each prototype has one card that holds its scope, decisions, builds and test results.</p>
+    <div class="flow">
+      <div class="gate"><b>Idea</b>3–5 scored ideas; I pick one.</div>
+      <div><b>Scope</b>One page, with an explicit out-of-scope list.</div>
+      <div><b>Build</b>10 working days target; cut scope at 10, kill at 15.</div>
+      <div class="gate"><b>Device test</b>I play it; a first-time player answers "clear in 30 s?"</div>
+      <div><b>Video</b>4 creatives, 4:5, 20–30 s.</div>
+      <div class="gate"><b>Store</b>Own App Store account first; upload on my approval.</div>
+      <div class="gate"><b>Decision</b>Kill, iterate or continue, by written criteria.</div>
+    </div>
+
+    <div class="three">
+      <div class="card">
+        <span class="tag">Kill criteria, written first</span>
+        <p>For a publisher or paid test: CPI ≤ $1.50, D1 ≥ 35%, D7 ≥ 10%, playtime ≥ 30 min/day. All four met: continue. One very strong metric with a clear cause: iterate, at most 2 rounds, one change each, only in visuals, game feel or the funnel. Otherwise: kill.</p>
+        <p>Thresholds are fixed before the test and never moved after it. Below ~200 installs D1 swings about ±7 points (estimated), so a near miss gets a longer test before a kill.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Idea scoring</span>
+        <p>Each idea gets 1–5 on five criteria: marketability, build time, retention, publisher fit and originality, each with a one-line "why now" backed by a market source. A one-sentence hook and a describable first 3 seconds of video are required.</p>
+        <p>Scores are written before testing and never changed afterwards; they are only used to calibrate the next round.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Simulate before players</span>
+        <p>Levels are generated and checked by solvers and bot players; economies by simulated player populations. Rule changes are compared as variants in simulation before anyone builds them.</p>
+        <p>Every game reports level start, win and fail events, so attempts per level can be read as a median and p90, not only an average.</p>
+      </div>
+    </div>
+
+    <h3>Working with AI agents</h3>
+    <p>BeeGame's production is done by AI coding and design agents: an engineer, a game designer, an art director, QA, a market analyst and others, each with a written role. My job is the one a product manager has with any team: I set the goal and the pass criteria, write down who decides what, review the output on a real device, and make the ship or kill call. Reversible in-game choices (a colour, a tuning value) are made and logged by the agent doing the work; gate decisions, spending and anything leaving the company are mine.</p>
+    <p>The output so far: <mark>12 prototypes started between 18 Nov and 7 Dec 2026</mark>. 3 are live on the App Store, 1 is in closed testing, 3 were shelved after I played or reviewed them (two did not feel good enough, one missed the visual bar), and the rest are in production or on hold. Shelving early is the pipeline working, not failing.</p>
+  </div>
+</section>
+
+<section id="growth">
+  <div class="wrap">
+    <p class="eyebrow">User acquisition readiness</p>
+    <h2>Growth: built and ready, not yet run</h2>
+    <p class="meta">No paid campaign, soft launch or CPI test has run yet. This is what exists so that one can start the day the budget does.</p>
     <div class="two">
       <div class="card">
-        <span class="tag">Shipped</span>
-        <h4>Driver app on both stores</h4>
-        <p>The driver app is live on the Apple App Store and Google Play, with live location tracking, maps and push notifications.</p>
-        <p>It passed live field tests run by Turkish Cargo.</p>
+        <span class="tag">Playable ads</span>
+        <p>Needle Trail has a playable ad in three variants built from the game's real rules: <strong>V1</strong> lowest friction (control), <strong>V2</strong> opens on a dead end and teaches rewind (does a rescue hook raise engagement?), <strong>V3</strong> shows the finished reward first, then a harder level (fewer installs, better players?). V1 and V2 differ only in the hook.</p>
+        <p>Packaged to the written specs of seven ad networks; the largest package is 360 KB against the strictest 2 MB limit. The ad's rules were checked against the game's own C# code on 4,562 partial solutions, with identical results.</p>
       </div>
       <div class="card">
-        <span class="tag">Engine</span>
-        <h4>Routing tuned for Turkish roads</h4>
-        <p>A routing engine built on Valhalla with custom Turkish speed profiles.</p>
-        <p>It closed a ~95% ETA accuracy gap against Google Maps for last-mile and mid-mile logistics.</p>
+        <span class="tag">Video creatives</span>
+        <p>Four videos per game, 4:5, 20–30 s, each aimed at a different player intent: the beginner, the satisfying run, the near miss and the expert. The hook of the first three seconds is part of the idea card, before a game is even approved.</p>
+        <p>Clips are recorded from a scripted recording mode inside the game (real taps, fixed seeds, no effect that isn't in the game), so creatives never drift from the build.</p>
       </div>
-    </div>
-    <div class="cta" style="margin-top:20px">
-      <a class="btn primary" href="https://fleet.beemap.io">Open BeeFleet</a>
+      <div class="card">
+        <span class="tag">Store pages</span>
+        <p>Every game ships with an English and a Turkish store page; a Turkish device opens the game in Turkish. The live games also have their own pages on the studio site; Needle Trail's includes a playable demo.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Measurement</span>
+        <p>One analytics interface across all games with a fixed seven-event schema (first open, session start and pause, tutorial step, level start, win, fail) and no personal data. That covers D1 / D7 retention, session length, the level funnel and attempts per level. The shared game template also has a local A/B framework, not yet run on live traffic.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="twins">
+<section id="earlier">
   <div class="wrap">
-    <p class="eyebrow">Real-time 3D</p>
-    <h2>City-scale digital twins</h2>
-    <p class="meta">Digital Twin Team Lead, earlier GIS Software Developer · Sampaş Holding · Apr 2023 – Nov 2024</p>
-    <ul class="chips">
-      <li>Unreal Engine 5</li><li>Unity</li><li>Houdini</li><li>Esri CityEngine</li><li>Cesium</li><li>Agisoft Metashape</li>
-    </ul>
-    <p>I led a cross-disciplinary team building production digital twins for Turkish municipalities: drone photogrammetry turned into 3D city meshes and terrain, then rendered as interactive environments in game engines.</p>
-    <ul class="plain">
-      <li><strong>As team lead:</strong> owned delivery end to end, including schedule, budget, risk register and vendor coordination.</li>
-      <li><strong>As developer:</strong> built 3D city mesh models and DEM/DOM terrain products from drone imagery, plus the data workflows feeding the platform.</li>
-    </ul>
+    <p class="eyebrow">Before games</p>
+    <h2>Earlier work</h2>
+    <div class="two">
+      <div class="card">
+        <span class="tag">BeeMap · co-founder &amp; technical lead · Nov 2024 – present</span>
+        <h4>BeeFleet: route optimization and fleet management</h4>
+        <p>A driver app live on the App Store and Google Play, with live location tracking, maps and push notifications; it passed live field tests run by Turkish Cargo. Its routing engine, built on Valhalla with custom Turkish speed profiles, closed a ~95% ETA accuracy gap against Google Maps for last-mile and mid-mile logistics.</p>
+        <p><a href="https://fleet.beemap.io">fleet.beemap.io</a></p>
+      </div>
+      <div class="card">
+        <span class="tag">Sampaş Holding · Apr 2023 – Nov 2024</span>
+        <h4>Digital Twin Team Lead, earlier GIS Software Developer</h4>
+        <p>Led a cross-disciplinary team building city-scale digital twins for Turkish municipalities: drone photogrammetry turned into 3D city meshes and terrain, rendered as interactive environments in Unreal Engine 5 and Unity. Owned delivery end to end: schedule, budget, risk register and vendor coordination.</p>
+      </div>
+    </div>
+    <p class="note">Also in 2026: a merge-2 story game in Unity (Cunda Bakery Tales), where an economy simulation exposed a coin surplus that became a decoration system. It is on hold since the studio moved to fast hybrid-casual prototypes.</p>
   </div>
 </section>
+</main>
 
 <footer id="contact">
   <div class="wrap">
@@ -311,6 +425,5 @@
     <p>Istanbul, Turkey · <a href="mailto:truscuk@gmail.com">truscuk@gmail.com</a> · <a href="https://www.linkedin.com/in/ruscuk">linkedin.com/in/ruscuk</a></p>
   </div>
 </footer>
-
 </body>
 </html>
